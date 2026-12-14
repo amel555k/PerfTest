@@ -126,6 +126,21 @@ The percentage comparisons below express **RPS gain / latency reduction** for th
 
 The failed rate is the k6 HTTP failure metric; `409 Conflict` is explicitly treated as an expected status for order requests. It does not mean every attempted order was created.
 
+### Grafana screenshots
+
+<table>
+  <tr>
+    <td><img src="results/grafana-screenshots/01_ukupni_zahtjevi_1cpu.png" alt="Ukupni zahtjevi na jednom CPU jezgru" width="100%"></td>
+    <td><img src="results/grafana-screenshots/02_ukupni_zahtjevi_2cpu.png" alt="Ukupni zahtjevi na dva CPU jezgra" width="100%"></td>
+    <td><img src="results/grafana-screenshots/03_ukupni_zahtjevi_4cpu.png" alt="Ukupni zahtjevi na četiri CPU jezgra" width="100%"></td>
+  </tr>
+  <tr>
+    <td><img src="results/grafana-screenshots/04_rps_po_cpu.png" alt="Propusnost po broju CPU jezgara" width="100%"></td>
+    <td><img src="results/grafana-screenshots/05_p95_latencija_po_cpu.png" alt="p95 latencija po broju CPU jezgara" width="100%"></td>
+    <td><img src="results/grafana-screenshots/06_vremenski_trend_rps_2cpu.png" alt="Vremenski trend propusnosti na dva CPU jezgra" width="100%"></td>
+  </tr>
+</table>
+
 ## 5. Conclusion
 
 In these runs, C# achieved the highest throughput and lowest latency at every CPU limit. Compared with Spring, its throughput advantage grew from 17.3% at one CPU to 21.6% at four CPUs, while p99 latency stayed about 31–33% lower. Spring consistently outperformed Python in throughput. Python's tail latency increased sharply at two and four CPUs, despite a modest throughput increase.
